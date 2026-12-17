@@ -55,6 +55,7 @@ const main = async (): Promise<void> => {
 
 	// Isolation reads manifests; pnpm checks the engines when it installs.
 	const projects = await findWorkspaceProjectsNoCheck(options.workspaceRoot, { patterns: manifest.packages });
+
 	const filterResults = await filterProjects(projects, filter, {
 
 		workspaceDir: options.workspaceRoot,

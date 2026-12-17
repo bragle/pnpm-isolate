@@ -1,6 +1,6 @@
 {
   "name": "pnpm-isolate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Temporarily isolate a pnpm workspace to a selected package subset",
   "license": "MIT",
   "repository": {
