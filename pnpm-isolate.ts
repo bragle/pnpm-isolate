@@ -16,7 +16,8 @@ import {
 
 } from '@pnpm/lockfile.fs';
 import { pruneSharedLockfile } from '@pnpm/lockfile.pruner';
-import { filterProjectsFromDir } from '@pnpm/workspace.projects-filter';
+import { filterProjects } from '@pnpm/workspace.projects-filter';
+import { findWorkspaceProjectsNoCheck } from '@pnpm/workspace.projects-reader';
 import { readWorkspaceManifest, type WorkspaceManifest } from '@pnpm/workspace.read-manifest';
 
 
@@ -52,13 +53,13 @@ const main = async (): Promise<void> => {
 
 	}));
 
-	const filterResults = await filterProjectsFromDir(options.workspaceRoot, filter, {
+	// Isolation reads manifests; pnpm checks the engines when it installs.
+	const projects = await findWorkspaceProjectsNoCheck(options.workspaceRoot, { patterns: manifest.packages });
+	const filterResults = await filterProjects(projects, filter, {
 
-		patterns: manifest.packages,
 		workspaceDir: options.workspaceRoot,
 		prefix: options.workspaceRoot,
 		linkWorkspacePackages: true,
-		sharedWorkspaceLockfile: true,
 		useGlobDirFiltering: false
 
 	});
